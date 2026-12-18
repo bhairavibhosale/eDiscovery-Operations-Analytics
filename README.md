@@ -14,7 +14,6 @@ The objective is to analyse operational data and identify insights that can help
 - Workload distribution across operational teams.
 - SLA compliance and delayed requests.
 - Client-wise document processing performance.
-- Workflow stage turnaround time (TAT).
 - Potential operational bottlenecks.
 
 ## Tools & Technologies
@@ -32,7 +31,6 @@ The project consists of four relational tables:
 | Clients | Stores client information |
 | Projects | Stores project details associated with clients |
 | WorkRequests | Contains document processing requests and operational details |
-| WorkflowStages | Tracks individual workflow stages and turnaround time |
 
 ### Dataset Overview
 
@@ -41,7 +39,6 @@ The project consists of four relational tables:
 | Clients | 15 |
 | Projects | 20 |
 | WorkRequests | 30 |
-| WorkflowStages | 35 |
 
 ## SQL Analysis
 
@@ -51,9 +48,8 @@ The SQL phase covers the following areas:
 2. **Team-wise Workload Analysis** – Evaluating document workload and pending volumes across teams.
 3. **SLA Compliance Analysis** – Identifying on-time, delayed, and in-progress requests.
 4. **Client-wise Analysis** – Comparing client workload and document processing volumes.
-5. **Workflow TAT Analysis** – Evaluating average and maximum turnaround time across workflow stages.
-6. **CTE Analysis** – Identifying work requests with high pending document volumes.
-7. **Window Functions** – Ranking clients based on total documents processed.
+5. **CTE Analysis** – Identifying work requests with high pending document volumes.
+6. **Window Functions** – Ranking clients based on total documents processed.
 
 ## Key Findings
 
@@ -62,7 +58,6 @@ The SQL phase covers the following areas:
 - **153,200** documents pending.
 - Overall processing completion rate: **77.24%**.
 - SLA compliance: **61.54%** of completed requests were delivered on time.
-- Document Review recorded the highest average workflow TAT at **19 days**.
 
 ## SQL Concepts Demonstrated
 
