@@ -46,24 +46,6 @@ CREATE TABLE WorkRequests (
         REFERENCES Projects(ProjectID)
 );
 
-# Create WorkFlowStages Table
-
-CREATE TABLE WorkflowStages (
-    WorkflowID INT AUTO_INCREMENT PRIMARY KEY,
-    RequestID VARCHAR(15),
-    StageSequence INT,
-    StageName VARCHAR(50),
-    Status VARCHAR(30),
-    StartDate DATE,
-    CompletionDate DATE,
-    StageTATDays INT,
-
-    FOREIGN KEY (RequestID)
-        REFERENCES WorkRequests(RequestID)
-);
-
-SHOW TABLES;
-
 # Insert Clients Records
 
 INSERT INTO Clients
@@ -170,79 +152,3 @@ SELECT COUNT(*), OverallStatus
 FROM WorkRequests
 GROUP BY OverallStatus;
 
-# Insert WorkFlowStages Records
-
-INSERT INTO WorkflowStages
-(RequestID, StageSequence, StageName, Status, StartDate, CompletionDate, StageTATDays)
-VALUES
-('WR001', 1, 'Data Collection', 'Completed', '2026-01-06', '2026-01-07', 1),
-('WR001', 2, 'Document Processing', 'Completed', '2026-01-07', '2026-01-09', 2),
-('WR001', 3, 'Quality Control', 'Completed', '2026-01-09', '2026-01-11', 2),
-
-('WR002', 1, 'Document Review', 'Completed', '2026-01-12', '2026-01-28', 16),
-
-('WR003', 1, 'Data Collection', 'Completed', '2026-01-11', '2026-01-14', 3),
-('WR003', 2, 'Document Processing', 'Completed', '2026-01-14', '2026-01-19', 5),
-
-('WR004', 1, 'Document Processing', 'Completed', '2026-01-20', '2026-01-28', 8),
-('WR004', 2, 'Quality Control', 'Completed', '2026-01-28', '2026-02-08', 11),
-
-('WR005', 1, 'Data Collection', 'Completed', '2026-02-02', '2026-02-05', 3),
-('WR005', 2, 'Document Processing', 'Completed', '2026-02-05', '2026-02-11', 6),
-
-('WR006', 1, 'Document Processing', 'In Progress', '2026-02-12', NULL, NULL),
-
-('WR007', 1, 'Document Review', 'Completed', '2026-02-11', '2026-02-27', 16),
-
-('WR008', 1, 'Data Collection', 'Completed', '2026-03-02', '2026-03-14', 12),
-
-('WR009', 1, 'Document Processing', 'In Progress', '2026-03-15', NULL, NULL),
-
-('WR010', 1, 'Document Review', 'Completed', '2026-03-06', '2026-03-29', 23),
-
-('WR011', 1, 'Document Processing', 'Completed', '2026-01-16', '2026-01-29', 13),
-
-('WR012', 1, 'Data Collection', 'In Progress', '2026-04-02', NULL, NULL),
-
-('WR013', 1, 'Document Review', 'Completed', '2026-02-21', '2026-03-12', 19),
-
-('WR014', 1, 'Document Processing', 'In Progress', '2026-04-11', NULL, NULL),
-
-('WR015', 1, 'Document Processing', 'In Progress', '2026-05-02', NULL, NULL),
-
-('WR016', 1, 'Data Collection', 'In Progress', '2026-05-16', NULL, NULL),
-
-('WR017', 1, 'Document Review', 'Completed', '2026-01-21', '2026-02-09', 19),
-
-('WR018', 1, 'Document Processing', 'In Progress', '2026-06-02', NULL, NULL),
-
-('WR019', 1, 'Data Collection', 'In Progress', '2026-06-16', NULL, NULL),
-
-('WR020', 1, 'Document Review', 'In Progress', '2026-07-11', NULL, NULL),
-
-('WR021', 1, 'Data Collection', 'In Progress', '2026-08-02', NULL, NULL),
-
-('WR022', 1, 'Document Processing', 'In Progress', '2026-08-16', NULL, NULL),
-
-('WR023', 1, 'Document Review', 'In Progress', '2026-09-02', NULL, NULL),
-
-('WR024', 1, 'Document Processing', 'Completed', '2026-07-02', '2026-07-14', 12),
-
-('WR025', 1, 'Document Processing', 'In Progress', '2026-07-15', NULL, NULL),
-
-('WR026', 1, 'Quality Control', 'In Progress', '2026-03-01', NULL, NULL),
-
-('WR027', 1, 'Quality Control', 'Completed', '2026-04-01', '2026-04-15', 14),
-
-('WR028', 1, 'Document Review', 'In Progress', '2026-05-01', NULL, NULL),
-
-('WR029', 1, 'Quality Control', 'In Progress', '2026-07-01', NULL, NULL),
-
-('WR030', 1, 'Quality Control', 'In Progress', '2026-09-26', NULL, NULL);
-
-SELECT * FROM WorkflowStages;
-
-SELECT COUNT(*) FROM WorkflowStages;
-
-SELECT StageName, Status, COUNT(*) FROM WorkflowStages
-GROUP BY StageName, Status;
