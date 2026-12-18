@@ -73,18 +73,9 @@ SELECT
   ON p.ProjectID = wr.ProjectID
   GROUP BY c.clientname
   ORDER BY DocumentsReceived DESC;
+
   
-  # 5. Workflow Stage Turnaround Time (TAT) Analysis
-  
-  SELECT StageName,
-         COUNT(*) AS TotalRecords,
-         ROUND(AVG(StageTATDays), 0) AS AverageTATDays,
-         MAX(StageTATDays) AS MaxTATDays
-  FROM workflowstages
-  GROUP BY StageName
-  ORDER BY AverageTATDays DESC;
-  
- # 6. Identify Work Requests with High Pending Document Volumes (CTE)
+ # 5. Identify Work Requests with High Pending Document Volumes (CTE)
   WITH CTE AS( 
     SELECT wr.requestID, 
            wr.documentsreceived,
@@ -96,7 +87,7 @@ SELECT
     FROM CTE
     WHERE documentspending > 5000;
   
-# 7. Rank Clients Based on Total Documents Processed (Window Function)  
+# 6. Rank Clients Based on Total Documents Processed (Window Function)  
   SELECT c.clientID, 
          SUM(wr.DocumentsProcessed) AS documentsProcessed,
          RANK() OVER (ORDER BY SUM(wr.DocumentsProcessed) DESC)
