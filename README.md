@@ -1,96 +1,149 @@
-# eDiscovery Operations Dashboard
+# eDiscovery Operations Analytics | SQL & Power BI
 
 ## Project Overview
 
-This is an end-to-end data analytics project focused on analysing eDiscovery operations, document processing efficiency, workload distribution, SLA compliance, client performance, and workflow turnaround time (TAT).
+This project focuses on analysing eDiscovery operations data using MySQL and Microsoft Power BI to evaluate document processing performance, monitor workload distribution, and assess service-level agreement (SLA) compliance.
 
-The project uses **MySQL** for data management and analysis, with **Power BI** for interactive dashboard development and business insights.
+The project uses SQL to extract, transform, and analyse operational data, followed by an interactive Power BI dashboard to present key performance indicators and business insights.
+
+The dashboard provides an overview of operational performance, document processing efficiency, team productivity, and delivery performance, helping management identify bottlenecks and monitor operational effectiveness.
 
 ## Business Objectives
 
-The objective is to analyse operational data and identify insights that can help understand:
+- Monitor document volumes received and processed.
+- Evaluate overall document processing efficiency.
+- Track work request volumes and processing status.
+- Analyse workload distribution across operational teams.
+- Monitor SLA compliance and overdue requests.
+- Evaluate turnaround time (TAT) and delivery performance.
+- Identify operational bottlenecks and areas requiring improvement.
 
-- Document processing efficiency and pending document volumes.
-- Workload distribution across operational teams.
-- SLA compliance and delayed requests.
-- Client-wise document processing performance.
-- Potential operational bottlenecks.
+## Dataset Description
 
-## Tools & Technologies
-
-- **Database:** MySQL 8.0
-- **Data Analysis:** SQL
-- **Data Visualization:** Microsoft Power BI (Upcoming)
-
-## Database Structure
-
-The project consists of four relational tables:
+The project uses a relational database named `EDISCOVERYANALYTICS`, consisting of three tables.
 
 | Table | Description |
 |---|---|
-| Clients | Stores client information |
-| Projects | Stores project details associated with clients |
-| WorkRequests | Contains document processing requests and operational details |
+| Clients | Contains client information, including client name, industry, and region. |
+| Projects | Contains project details, including project type, start date, end date, and project status. |
+| WorkRequests | Contains work request details, including request type, received date, due date, actual delivery date, document volumes, priority, assigned team, and overall status. |
 
-### Dataset Overview
+## Tools & Technologies
 
-| Table | Records |
-|---|---:|
-| Clients | 15 |
-| Projects | 20 |
-| WorkRequests | 30 |
+- **MySQL** – Database management and SQL analysis.
+- **Microsoft Power BI Desktop** – Interactive dashboard development.
+- **DAX** – KPI calculations and business metrics.
+- **Power Query** – Data transformation and preparation.
+- **Data Modelling** – Establishing relationships between relational datasets.
 
 ## SQL Analysis
 
-The SQL phase covers the following areas:
+SQL was used to extract and analyse operational data and calculate key performance metrics.
 
-1. **Overall Document Processing Performance** – Analysing total documents received, processed, and pending.
-2. **Team-wise Workload Analysis** – Evaluating document workload and pending volumes across teams.
-3. **SLA Compliance Analysis** – Identifying on-time, delayed, and in-progress requests.
-4. **Client-wise Analysis** – Comparing client workload and document processing volumes.
-5. **CTE Analysis** – Identifying work requests with high pending document volumes.
-6. **Window Functions** – Ranking clients based on total documents processed.
+### SQL Concepts Used
 
-## Key Findings
-
-- **673,000** documents received.
-- **519,800** documents processed.
-- **153,200** documents pending.
-- Overall processing completion rate: **77.24%**.
-- SLA compliance: **61.54%** of completed requests were delivered on time.
-
-## SQL Concepts Demonstrated
-
-- Database and table creation
-- Primary and foreign keys
-- Data validation
-- SELECT, WHERE and ORDER BY
+- SELECT statements and filtering
+- INNER JOIN and LEFT JOIN
 - Aggregate functions
 - GROUP BY and HAVING
-- Joins
-- CASE WHEN
-- Subqueries
 - Common Table Expressions (CTEs)
+- Subqueries
 - Window Functions
-- RANK()
+- CASE statements
+- Date calculations
 
-## Repository Structure
+### Key Analysis Performed
 
-```text
-eDiscovery-Operations-Analytics/
-├── SQL/
-│   ├── 01_Data_Creation.sql
-│   └── 02_Data_Analysis.sql
-├── PowerBI/
-└── README.md
-```
+- Total documents received and processed.
+- Remaining document volume.
+- Document processing percentage.
+- Work request distribution by status.
+- Team-wise document processing performance.
+- Client-wise document processing analysis.
+- Ranking clients based on document volumes processed.
+- Work request turnaround time analysis.
+- SLA compliance and overdue request analysis.
 
-## Project Status
+## Power BI Dashboard
 
-- [x] Database creation and table design
-- [x] Data insertion and validation
-- [x] SQL business analysis
-- [x] CTEs and window functions
-- [ ] Power BI dashboard development
-- [ ] Final business insights and recommendations
+The Power BI report consists of two interactive pages.
 
+### 1. Operations Overview
+
+Provides a consolidated view of operational performance and document processing activities.
+
+**Key Performance Indicators:**
+- Total Work Requests
+- Overdue Work Requests
+- Overdue Request Percentage
+- Average Turnaround Time
+- Document Processing Percentage
+
+**Visualizations:**
+- Monthly Work Request Volume
+- Work Request Status Distribution
+- Work Requests by Assigned Team
+- Request Type Distribution
+- Documents Received vs. Processed by Team
+- Team-wise Processing Performance
+
+### 2. SLA & Team Performance
+
+Focuses on delivery performance, turnaround time, and workload distribution across operational teams.
+
+**Visualizations:**
+- Delivery Performance Breakdown
+- Team-wise Overdue Percentage
+- Average Turnaround Time by Team
+- Work Request Delivery Status
+- Team-level SLA Performance
+
+## Key Business Metrics
+
+The analysis produced the following operational insights:
+
+| Metric | Result |
+|---|---:|
+| Total Documents Received | 673,000 |
+| Total Documents Processed | 519,800 |
+| Remaining Documents | 153,200 |
+| Document Processing Percentage | 77.24% |
+| Completed Work Requests | 13 |
+| On-Time Deliveries | 8 |
+| On-Time Delivery Percentage (Completed Requests) | 61.54% |
+| Overdue Work Requests | 17 |
+| Overdue Request Percentage | 56.67% |
+
+## DAX Implementation
+
+DAX measures were developed to calculate operational KPIs and support interactive dashboard analysis.
+
+Key calculations include:
+
+- Total Work Requests
+- Total Documents Received
+- Total Documents Processed
+- Document Processing Percentage
+- Remaining Document Volume
+- Overdue Work Requests
+- Overdue Request Percentage
+- Average Turnaround Time
+- Team-wise SLA Performance
+- Delivery Status Classification
+
+## Key Learnings
+
+- Designing relational databases for operational analytics.
+- Writing SQL queries using joins, CTEs, subqueries, and window functions.
+- Performing data aggregation and ranking using SQL.
+- Calculating operational KPIs and turnaround time.
+- Building interactive Power BI dashboards.
+- Developing DAX measures for business performance monitoring.
+- Analysing workload distribution and SLA compliance.
+- Translating operational data into meaningful business insights.
+
+## Project Outcome
+
+Developed an end-to-end analytics solution using MySQL and Power BI to evaluate eDiscovery operations, monitor document processing efficiency, analyse team performance, and track SLA compliance.
+
+The project demonstrates the application of SQL for data analysis and Power BI for interactive reporting and operational performance monitoring.
