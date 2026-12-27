@@ -1,4 +1,4 @@
-# eDiscovery Operations Analytics
+# eDiscovery Operations Dashboard
 
 ## Project Overview
 
