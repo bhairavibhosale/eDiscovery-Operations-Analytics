@@ -72,6 +72,8 @@ The Power BI report consists of two interactive pages.
 
 Provides a consolidated view of operational performance and document processing activities.
 
+![Operations Overview](images/Screenshot%202026-12-27%20175724.png)
+
 **Key Performance Indicators:**
 - Total Work Requests
 - Overdue Work Requests
@@ -90,7 +92,7 @@ Provides a consolidated view of operational performance and document processing 
 ### 2. SLA & Team Performance
 
 Focuses on delivery performance, turnaround time, and workload distribution across operational teams.
-
+![Client and Project Analysis](images/Screenshot%202026-12-27%20182236.png)
 **Visualizations:**
 - Delivery Performance Breakdown
 - Team-wise Overdue Percentage
