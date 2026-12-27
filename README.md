@@ -1,4 +1,4 @@
-# eDiscovery Operations Analytics | SQL & Power BI
+# eDiscovery Operations Dashboard| SQL & Power BI
 
 ## Project Overview
 
